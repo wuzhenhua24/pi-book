@@ -21,11 +21,11 @@ pi 的解决方案是在循环引擎之上套一个有状态的壳：`Agent` 类
 ```mermaid
 graph TB
     subgraph Agent["Agent（有状态壳）"]
-        State["MutableAgentState\ntranscript, model, tools"]
+        State["MutableAgentState<br/>transcript, model, tools"]
         Listeners["listeners: Set<fn>"]
         SQ["steeringQueue"]
         FQ["followUpQueue"]
-        AC["activeRun\nAbortController"]
+        AC["activeRun<br/>AbortController"]
     end
     
     subgraph Loop["agentLoop（无状态引擎）"]
@@ -34,9 +34,9 @@ graph TB
         Tools["executeToolCalls()"]
     end
     
-    Agent -->|"createContextSnapshot()\ncreateLoopConfig()"| Loop
+    Agent -->|"createContextSnapshot()<br/>createLoopConfig()"| Loop
     Loop -->|"emit(event)"| Agent
-    Agent -->|"processEvents()\n状态归约"| State
+    Agent -->|"processEvents()<br/>状态归约"| State
     
     style Agent fill:#e3f2fd
     style Loop fill:#fff3e0
@@ -415,14 +415,14 @@ type AgentMessage =
 ```mermaid
 flowchart LR
     subgraph thin["薄壳路径（生产在用）"]
-        Agent["Agent\n只管运行时状态"]
-        Upper["coding-agent 上层\nSessionManager/Compaction/\nExtension/Skills"]
+        Agent["Agent<br/>只管运行时状态"]
+        Upper["coding-agent 上层<br/>SessionManager/Compaction/<br/>Extension/Skills"]
         Agent -.委托.-> Upper
     end
     subgraph thick["厚壳路径（演进中）"]
-        Harness["AgentHarness\n自带会话/压缩/skills/ExecutionEnv"]
+        Harness["AgentHarness<br/>自带会话/压缩/skills/ExecutionEnv"]
     end
-    Loop["agentLoop\n（同一个无状态引擎）"]
+    Loop["agentLoop<br/>（同一个无状态引擎）"]
     Agent --> Loop
     Harness --> Loop
 ```

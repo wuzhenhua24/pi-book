@@ -37,12 +37,12 @@ pi-mono 是一个 npm workspace monorepo，当前有 7 个 workspace 业务包 �
 
 ```mermaid
 graph BT
-    AI["pi-ai\n统一 LLM 调用"]
-    TUI["pi-tui\n终端 UI 框架"]
-    Core["pi-agent-core\n循环引擎"]
-    Sqlite["pi-storage-sqlite-node\n可选 SQLite 会话后端"]
-    Coding["pi-coding-agent\n产品内核 + CLI"]
-    Server["pi-server\n实验性常驻服务宿主"]
+    AI["pi-ai<br/>统一 LLM 调用"]
+    TUI["pi-tui<br/>终端 UI 框架"]
+    Core["pi-agent-core<br/>循环引擎"]
+    Sqlite["pi-storage-sqlite-node<br/>可选 SQLite 会话后端"]
+    Coding["pi-coding-agent<br/>产品内核 + CLI"]
+    Server["pi-server<br/>实验性常驻服务宿主"]
 
     TUI --> Coding
     AI --> Core
@@ -113,12 +113,12 @@ graph BT
 
 ```mermaid
 graph LR
-    AI["pi-ai\n(零内部依赖)"]
-    TUI["pi-tui\n(零内部依赖)"]
+    AI["pi-ai<br/>(零内部依赖)"]
+    TUI["pi-tui<br/>(零内部依赖)"]
     Core["pi-agent-core"]
-    Sqlite["pi-storage-sqlite-node\n(可选)"]
+    Sqlite["pi-storage-sqlite-node<br/>(可选)"]
     Coding["pi-coding-agent"]
-    Server["pi-server\n(experimental)"]
+    Server["pi-server<br/>(experimental)"]
 
     AI --> Core
     AI --> Coding

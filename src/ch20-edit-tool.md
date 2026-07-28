@@ -60,14 +60,14 @@ edit 操作从参数到写入文件经过一条精确的流水线。每个步骤
 
 ```mermaid
 graph LR
-    A["resolveToCwd\n路径解析"] --> B["readFile\n读取原始内容"]
-    B --> C["stripBom\n去除 BOM"]
-    C --> D["detectLineEnding\n检测 \\r\\n 或 \\n"]
-    D --> E["normalizeToLF\n统一为 \\n"]
-    E --> F["applyEditsToNormalizedContent\n执行精确替换"]
-    F --> G["generateDiffString\n生成 diff 输出"]
-    G --> H["restoreLineEndings\n恢复原始行尾"]
-    H --> I["writeFile\n写回文件"]
+    A["resolveToCwd<br/>路径解析"] --> B["readFile<br/>读取原始内容"]
+    B --> C["stripBom<br/>去除 BOM"]
+    C --> D["detectLineEnding<br/>检测 \r\n 或 \n"]
+    D --> E["normalizeToLF<br/>统一为 \n"]
+    E --> F["applyEditsToNormalizedContent<br/>执行精确替换"]
+    F --> G["generateDiffString<br/>生成 diff 输出"]
+    G --> H["restoreLineEndings<br/>恢复原始行尾"]
+    H --> I["writeFile<br/>写回文件"]
 ```
 
 为什么需要这么多步骤？因为 LLM 生成的 `oldText` 不会包含 BOM 或 `\r\n` — 它只会生成 `\n` 换行。如果直接在原始内容中搜索 `oldText`，Windows 风格的文件几乎一定匹配失败。

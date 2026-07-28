@@ -13,23 +13,23 @@
 ```mermaid
 flowchart TD
     subgraph Sources["装配来源（按优先级）"]
-        Default["默认 prompt\n工具使用规范\ngit 安全协议"]
-        System["SYSTEM.md\n自定义 prompt（可选）"]
-        Context["AGENTS.md / CLAUDE.md\n项目上下文（多个，拼接）"]
-        Tools["工具片段\n每个工具的使用说明"]
-        Skills["Skills\n带 frontmatter 的能力包"]
+        Default["默认 prompt<br/>工具使用规范<br/>git 安全协议"]
+        System["SYSTEM.md<br/>自定义 prompt（可选）"]
+        Context["AGENTS.md / CLAUDE.md<br/>项目上下文（多个，拼接）"]
+        Tools["工具片段<br/>每个工具的使用说明"]
+        Skills["Skills<br/>带 frontmatter 的能力包"]
     end
     
     subgraph Assembly["装配逻辑"]
-        Check{SYSTEM.md\n存在?}
-        Check -->|是| UseCustom[使用自定义 prompt\n作为基础]
-        Check -->|否| UseDefault[使用默认 prompt\n作为基础]
+        Check{SYSTEM.md<br/>存在?}
+        Check -->|是| UseCustom[使用自定义 prompt<br/>作为基础]
+        Check -->|否| UseDefault[使用默认 prompt<br/>作为基础]
         UseCustom --> Append
         UseDefault --> Append
         Append[追加 Context + Tools + Skills]
     end
     
-    Append --> Final["最终 system prompt\n+ 工作目录（日期已移除）"]
+    Append --> Final["最终 system prompt<br/>+ 工作目录（日期已移除）"]
     
     Default --> Check
     System --> Check

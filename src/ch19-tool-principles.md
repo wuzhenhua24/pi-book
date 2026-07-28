@@ -15,20 +15,20 @@
 ```mermaid
 graph TB
     subgraph Structured["结构化工具（受约束）"]
-        Read["read\n偏移/分页读取\n续读提示"]
-        Write["write\n创建/追加/覆盖\n路径解析"]
-        Edit["edit\n精确替换\n串行化队列"]
-        Find["find\nglob 模式搜索\n结果限制"]
-        Grep["grep\n正则搜索\nripgrep 后端"]
-        Ls["ls\n目录列表\n递归可选"]
+        Read["read<br/>偏移/分页读取<br/>续读提示"]
+        Write["write<br/>创建/追加/覆盖<br/>路径解析"]
+        Edit["edit<br/>精确替换<br/>串行化队列"]
+        Find["find<br/>glob 模式搜索<br/>结果限制"]
+        Grep["grep<br/>正则搜索<br/>ripgrep 后端"]
+        Ls["ls<br/>目录列表<br/>递归可选"]
     end
     
     subgraph Unstructured["非结构化工具（万能后备）"]
-        Bash["bash\n任意命令\n超时控制"]
+        Bash["bash<br/>任意命令<br/>超时控制"]
     end
     
-    Structured -->|"TypeBox schema\n参数验证\n错误兜底"| LLM["LLM"]
-    Unstructured -->|"自由文本命令\n无参数验证"| LLM
+    Structured -->|"TypeBox schema<br/>参数验证<br/>错误兜底"| LLM["LLM"]
+    Unstructured -->|"自由文本命令<br/>无参数验证"| LLM
     
     style Structured fill:#c8e6c9
     style Unstructured fill:#fff3e0

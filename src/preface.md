@@ -34,26 +34,26 @@
 ```mermaid
 graph LR
     subgraph Foundation["基石层"]
-        P2["第二篇\npi-ai"]
+        P2["第二篇<br/>pi-ai"]
     end
     
     subgraph Core["内核层"]
-        P3["第三篇\nAgent Runtime"]
+        P3["第三篇<br/>Agent Runtime"]
     end
     
     subgraph Product["产品层"]
-        P4["第四篇\n产品化"]
-        P5["第五篇\n能力外置"]
-        P6["第六篇\n工具设计"]
+        P4["第四篇<br/>产品化"]
+        P5["第五篇<br/>能力外置"]
+        P6["第六篇<br/>工具设计"]
     end
     
     subgraph Shell["宿主层"]
-        P7["第七篇\nUI"]
-        P8["第八篇\n产品实证"]
+        P7["第七篇<br/>UI"]
+        P8["第八篇<br/>产品实证"]
     end
     
     subgraph Philosophy["哲学层"]
-        P9["第九篇\n设计哲学"]
+        P9["第九篇<br/>设计哲学"]
     end
     
     P2 --> P3

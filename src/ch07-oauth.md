@@ -25,10 +25,10 @@
 ```mermaid
 graph TB
     subgraph "src/auth/ 子系统"
-      PA["ProviderAuth\napiKey? + oauth?"]
-      CS["CredentialStore\nread / list / modify / delete"]
-      AC["AuthContext\nenv() / fileExists()"]
-      AI["AuthInteraction\nprompt() / notify()"]
+      PA["ProviderAuth<br/>apiKey? + oauth?"]
+      CS["CredentialStore<br/>read / list / modify / delete"]
+      AC["AuthContext<br/>env() / fileExists()"]
+      AI["AuthInteraction<br/>prompt() / notify()"]
     end
 
     Prov["Provider.auth"] --> PA

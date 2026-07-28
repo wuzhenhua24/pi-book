@@ -398,18 +398,18 @@ Extension 的状态管理是一个有趣的取舍。Extension 用 JavaScript 闭
 ```mermaid
 graph TB
     subgraph Extension["Extension 能触达的表面积"]
-        Tools["注册工具\nregisterTool"]
-        Commands["注册命令\nregisterCommand"]
-        Events["订阅事件\non() — 26 种事件"]
-        Session["访问会话\nsessionManager (readonly)"]
-        UI["UI 交互\nselect / confirm / notify\nsetWidget / setFooter / setHeader"]
-        Models["Provider 管理\nregisterProvider / unregisterProvider"]
-        Keys["快捷键\nregisterShortcut"]
+        Tools["注册工具<br/>registerTool"]
+        Commands["注册命令<br/>registerCommand"]
+        Events["订阅事件<br/>on() — 26 种事件"]
+        Session["访问会话<br/>sessionManager (readonly)"]
+        UI["UI 交互<br/>select / confirm / notify<br/>setWidget / setFooter / setHeader"]
+        Models["Provider 管理<br/>registerProvider / unregisterProvider"]
+        Keys["快捷键<br/>registerShortcut"]
     end
     
     subgraph Core["Extension 不能触达的内核"]
-        Loop["agentLoop\n循环逻辑"]
-        Process["processEvents\n状态归约"]
+        Loop["agentLoop<br/>循环逻辑"]
+        Process["processEvents<br/>状态归约"]
         Transform["消息变换管道"]
     end
     

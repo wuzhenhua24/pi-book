@@ -133,14 +133,14 @@ flowchart LR
     end
     
     subgraph Process["压缩过程"]
-        Extract["提取文件操作\nread/edit/write/bash"]
+        Extract["提取文件操作<br/>read/edit/write/bash"]
         Serialize["序列化对话为文本"]
         LLM["LLM 生成摘要"]
     end
     
     subgraph Output["压缩后"]
-        Summary["CompactionEntry\nsummary: 摘要文本"]
-        Details["details:\nreadFiles: [...]\nmodifiedFiles: [...]"]
+        Summary["CompactionEntry<br/>summary: 摘要文本"]
+        Details["details:<br/>readFiles: [...]<br/>modifiedFiles: [...]"]
     end
     
     Msgs --> Extract

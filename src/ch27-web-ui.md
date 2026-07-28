@@ -203,12 +203,12 @@ pi-web-ui 和 pi-coding-agent（CLI）是**并列**的消费者，而非上下�
 
 ```mermaid
 graph TD
-    AI["@mariozechner/pi-ai\n(Provider Registry)"]
-    Core["@mariozechner/pi-agent-core\n(Agent, AgentEvent)"]
-    TUI["@mariozechner/pi-tui\n(Text Utils)"]
+    AI["@mariozechner/pi-ai<br/>(Provider Registry)"]
+    Core["@mariozechner/pi-agent-core<br/>(Agent, AgentEvent)"]
+    TUI["@mariozechner/pi-tui<br/>(Text Utils)"]
     
-    CLI["pi-coding-agent\n(CLI)"]
-    WEB["pi-web-ui\n(Web Components)"]
+    CLI["pi-coding-agent<br/>(CLI)"]
+    WEB["pi-web-ui<br/>(Web Components)"]
     
     AI --> Core
     AI --> CLI

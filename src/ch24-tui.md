@@ -130,13 +130,13 @@ private scheduleRender(): void {
 ```mermaid
 flowchart TD
     Render["1. component.render(width)"] --> Composite["2. compositeOverlays()"]
-    Composite --> Compare{"3. 和 previousLines\n逐行比较"}
+    Composite --> Compare{"3. 和 previousLines<br/>逐行比较"}
     Compare -->|"首次渲染"| Full["输出全部行"]
     Compare -->|"宽度变化"| Clear["清屏 + 全部重绘"]
-    Compare -->|"内容变化"| Diff["跳到 firstChanged\n输出到 lastChanged"]
-    Compare -->|"无变化"| Skip["跳过渲染\n只更新光标"]
+    Compare -->|"内容变化"| Diff["跳到 firstChanged<br/>输出到 lastChanged"]
+    Compare -->|"无变化"| Skip["跳过渲染<br/>只更新光标"]
     
-    Full --> Sync["synchronized output\nCSI ?2026h ... ?2026l"]
+    Full --> Sync["synchronized output<br/>CSI ?2026h ... ?2026l"]
     Clear --> Sync
     Diff --> Sync
     

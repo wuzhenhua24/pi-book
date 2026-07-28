@@ -78,16 +78,16 @@ graph TD
     end
     
     subgraph pi-agent["pi-agent-core/src/types.ts"]
-        AgentMsg["AgentMessage\n(ai 层 Message + 自定义消息)"]
-        AgentTool["AgentTool\n(扩展自 ai 层 Tool)"]
-        AgentEvent["AgentEvent\n(高层运行时事件)"]
+        AgentMsg["AgentMessage<br/>(ai 层 Message + 自定义消息)"]
+        AgentTool["AgentTool<br/>(扩展自 ai 层 Tool)"]
+        AgentEvent["AgentEvent<br/>(高层运行时事件)"]
         AgentConfig["AgentLoopConfig"]
     end
     
     subgraph pi-coding["pi-coding-agent 各模块"]
-        Session["会话系统\n(围绕 AgentMessage[] 组织)"]
-        Tool["具体工具实现\n(实现 AgentTool)"]
-        ExtType["Extension\n(注册 AgentTool[])"]
+        Session["会话系统<br/>(围绕 AgentMessage[] 组织)"]
+        Tool["具体工具实现<br/>(实现 AgentTool)"]
+        ExtType["Extension<br/>(注册 AgentTool[])"]
     end
     
     Model --> Context

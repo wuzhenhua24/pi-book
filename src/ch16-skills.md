@@ -284,17 +284,17 @@ flowchart LR
     end
     
     subgraph Process["处理流程"]
-        Scan["递归扫描\nSKILL.md + *.md"]
-        Parse["parseFrontmatter\n提取 name + description"]
-        Validate["验证名称规则\n64 字符 / 小写 / 连字符"]
-        Dedup["名称去重\n先加载的赢"]
+        Scan["递归扫描<br/>SKILL.md + *.md"]
+        Parse["parseFrontmatter<br/>提取 name + description"]
+        Validate["验证名称规则<br/>64 字符 / 小写 / 连字符"]
+        Dedup["名称去重<br/>先加载的赢"]
     end
     
     subgraph Output["注入方式"]
-        Filter["过滤\ndisableModelInvocation"]
-        Format["formatSkillsForPrompt\nXML 格式"]
-        Prompt["system prompt\n<available_skills>"]
-        Read["agent 用 read 工具\n按需读取全文"]
+        Filter["过滤<br/>disableModelInvocation"]
+        Format["formatSkillsForPrompt<br/>XML 格式"]
+        Prompt["system prompt<br/><available_skills>"]
+        Read["agent 用 read 工具<br/>按需读取全文"]
     end
     
     Sources --> Scan --> Parse --> Validate --> Dedup

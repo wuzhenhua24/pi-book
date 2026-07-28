@@ -235,19 +235,19 @@ export class ModelRegistry {
 
 ```mermaid
 flowchart TD
-    User["用户选择 'claude-opus-4-6'"] --> RT["ModelRuntime\n(implements Models)"]
+    User["用户选择 'claude-opus-4-6'"] --> RT["ModelRuntime<br/>(implements Models)"]
 
-    RT --> Cfg["ModelConfig.load\n解析 models.json"]
-    RT --> Store["ModelsStore\n(models-store.json)\n恢复动态目录"]
-    Cfg --> Compose["composeModelProvider\n应用 provider/model 覆盖\n合并自定义模型"]
+    RT --> Cfg["ModelConfig.load<br/>解析 models.json"]
+    RT --> Store["ModelsStore<br/>(models-store.json)<br/>恢复动态目录"]
+    Cfg --> Compose["composeModelProvider<br/>应用 provider/model 覆盖<br/>合并自定义模型"]
     Store --> Compose
-    Compose --> Models["pi-ai Models 运行时\nsetProvider / getModels"]
+    Compose --> Models["pi-ai Models 运行时<br/>setProvider / getModels"]
 
-    Models --> Find["getModel('anthropic',\n'claude-opus-4-6')"]
+    Models --> Find["getModel('anthropic',<br/>'claude-opus-4-6')"]
     Find --> Found["Model 对象"]
 
-    Found --> Auth["getAuth(model)\n经 CredentialStore 解析认证"]
-    Found --> Stream["streamSimple(model, ctx)\n按 model.api 分派"]
+    Found --> Auth["getAuth(model)<br/>经 CredentialStore 解析认证"]
+    Found --> Stream["streamSimple(model, ctx)<br/>按 model.api 分派"]
     Auth --> Call["发起 LLM 调用"]
     Stream --> Call
 

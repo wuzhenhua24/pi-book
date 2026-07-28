@@ -13,9 +13,9 @@ pi 有四种可扩展的外部资源：extensions（代码模块）、skills（�
 ```mermaid
 flowchart TD
     subgraph Sources["加载来源"]
-        Global["~/.pi/agent/\nextensions/ skills/ prompts/ themes/"]
-        Project[".pi/\nextensions/ skills/ prompts/ themes/"]
-        Packages["settings.json → packages\nnpm 包中的资源"]
+        Global["~/.pi/agent/<br/>extensions/ skills/ prompts/ themes/"]
+        Project[".pi/<br/>extensions/ skills/ prompts/ themes/"]
+        Packages["settings.json → packages<br/>npm 包中的资源"]
     end
     
     subgraph Rules["合并规则"]
@@ -25,7 +25,7 @@ flowchart TD
         R4["4. 冲突检测 + 诊断"]
     end
     
-    Sources --> Rules --> Output["统一的资源集合\nextensions[] skills[] prompts[] themes[]"]
+    Sources --> Rules --> Output["统一的资源集合<br/>extensions[] skills[] prompts[] themes[]"]
     
     style Sources fill:#e3f2fd
     style Output fill:#c8e6c9

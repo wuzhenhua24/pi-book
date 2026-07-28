@@ -33,36 +33,36 @@ Transforms to Message[] only at the LLM call boundary.
 
 ```mermaid
 flowchart TB
-    Start([agentLoop 启动]) --> CheckSteering{有 steering\n消息?}
+    Start([agentLoop 启动]) --> CheckSteering{有 steering<br/>消息?}
     
     CheckSteering -->|有| InjectMessages[注入 steering 消息到上下文]
     CheckSteering -->|无| StreamLLM
-    InjectMessages --> StreamLLM[调用 LLM\n获取 assistant 响应]
+    InjectMessages --> StreamLLM[调用 LLM<br/>获取 assistant 响应]
     
-    StreamLLM --> CheckError{响应是\nerror/aborted?}
-    CheckError -->|是| EmitEnd([emit agent_end\n退出])
+    StreamLLM --> CheckError{响应是<br/>error/aborted?}
+    CheckError -->|是| EmitEnd([emit agent_end<br/>退出])
     
-    CheckError -->|否| CheckToolCalls{响应含\ntool calls?}
+    CheckError -->|否| CheckToolCalls{响应含<br/>tool calls?}
     
     CheckToolCalls -->|有| ExecuteTools[执行工具调用]
-    ExecuteTools --> Terminate{工具批次\n全部 terminate?}
+    ExecuteTools --> Terminate{工具批次<br/>全部 terminate?}
     Terminate -->|是| TurnEnd
     Terminate -->|否| TurnEnd[emit turn_end]
     CheckToolCalls -->|无| TurnEnd
 
-    TurnEnd --> PrepareNext[prepareNextTurn\n可换 model/context/thinking]
+    TurnEnd --> PrepareNext[prepareNextTurn<br/>可换 model/context/thinking]
     PrepareNext --> StopAfter{shouldStopAfterTurn?}
     StopAfter -->|是| Done
-    StopAfter -->|否| PollSteering{检查\nsteering 消息}
+    StopAfter -->|否| PollSteering{检查<br/>steering 消息}
     PollSteering -->|有| InjectMessages
-    PollSteering -->|无| CheckToolCalls2{还有\ntool calls?\n（!terminate）}
+    PollSteering -->|无| CheckToolCalls2{还有<br/>tool calls?<br/>（!terminate）}
     CheckToolCalls2 -->|有| StreamLLM
     CheckToolCalls2 -->|无| ExitInner[内层循环结束]
     
-    ExitInner --> CheckFollowUp{有 follow-up\n消息?}
-    CheckFollowUp -->|有| SetPending[设为 pending\n重新进入内层]
+    ExitInner --> CheckFollowUp{有 follow-up<br/>消息?}
+    CheckFollowUp -->|有| SetPending[设为 pending<br/>重新进入内层]
     SetPending --> CheckSteering
-    CheckFollowUp -->|无| Done([emit agent_end\n退出])
+    CheckFollowUp -->|无| Done([emit agent_end<br/>退出])
     
     style Start fill:#e1f5fe
     style EmitEnd fill:#ffcdd2

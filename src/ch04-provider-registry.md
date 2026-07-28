@@ -326,8 +326,8 @@ export function builtinModels(options?: CreateModelsOptions): MutableModels {
 ```mermaid
 flowchart TD
     subgraph Assembly["装配（显式）"]
-      Factory["provider factory\ncreateProvider(...)"] --> Prov["Provider 运行时对象\nid/auth/getModels/stream"]
-      Prov --> Coll["Models 集合\ncreateModels()+setProvider"]
+      Factory["provider factory<br/>createProvider(...)"] --> Prov["Provider 运行时对象<br/>id/auth/getModels/stream"]
+      Prov --> Coll["Models 集合<br/>createModels()+setProvider"]
     end
 
     subgraph Call["调用"]

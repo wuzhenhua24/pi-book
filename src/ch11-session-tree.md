@@ -56,13 +56,13 @@ interface SessionEntryBase {
 
 ```mermaid
 graph TD
-    H["SessionHeader\nv3, id: abc"]
-    E1["msg:user '重构这段代码'\nid:a1, parent:null"]
-    E2["msg:assistant '好的...'\nid:a2, parent:a1"]
-    E3["msg:user '不对，换种方式'\nid:a3, parent:a1"]
-    E4["msg:assistant '那试试...'\nid:a4, parent:a3"]
-    E5["compaction '摘要...'\nid:a5, parent:a2"]
-    E6["msg:user '继续'\nid:a6, parent:a5"]
+    H["SessionHeader<br/>v3, id: abc"]
+    E1["msg:user '重构这段代码'<br/>id:a1, parent:null"]
+    E2["msg:assistant '好的...'<br/>id:a2, parent:a1"]
+    E3["msg:user '不对，换种方式'<br/>id:a3, parent:a1"]
+    E4["msg:assistant '那试试...'<br/>id:a4, parent:a3"]
+    E5["compaction '摘要...'<br/>id:a5, parent:a2"]
+    E6["msg:user '继续'<br/>id:a6, parent:a5"]
     
     H --> E1
     E1 --> E2

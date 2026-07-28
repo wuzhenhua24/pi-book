@@ -21,7 +21,7 @@ RPC 模式（`packages/coding-agent/src/modes/rpc/`）提供了一个 JSON-L 协
 
 ```mermaid
 graph LR
-    IDE["IDE 插件\n(进程 A)"] -->|"JSON-L stdin"| RPC["pi --mode rpc\n(进程 B)"]
+    IDE["IDE 插件<br/>(进程 A)"] -->|"JSON-L stdin"| RPC["pi --mode rpc<br/>(进程 B)"]
     RPC -->|"JSON-L stdout"| IDE
     RPC --> Agent["Agent"]
     Agent --> Loop["agentLoop"]

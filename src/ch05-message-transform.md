@@ -58,20 +58,20 @@ flowchart TD
     Block[消息内容块] --> Type{块类型?}
     
     Type -->|thinking| ThinkCheck{isSameModel?}
-    ThinkCheck -->|同模型| KeepThinking[保留原样\n含 signature]
+    ThinkCheck -->|同模型| KeepThinking[保留原样<br/>含 signature]
     ThinkCheck -->|跨模型| RedactCheck{redacted?}
-    RedactCheck -->|是| Drop[丢弃\n加密内容不可跨模型]
+    RedactCheck -->|是| Drop[丢弃<br/>加密内容不可跨模型]
     RedactCheck -->|否| EmptyCheck{内容为空?}
     EmptyCheck -->|是| Drop2[丢弃]
-    EmptyCheck -->|否| ConvertText[降级为 text 块\nthinking → text]
+    EmptyCheck -->|否| ConvertText[降级为 text 块<br/>thinking → text]
     
     Type -->|toolCall| TCCheck{isSameModel?}
     TCCheck -->|同模型| KeepTC[保留原样]
-    TCCheck -->|跨模型| NormID[移除 thoughtSignature\n归一化 tool call ID]
+    TCCheck -->|跨模型| NormID[移除 thoughtSignature<br/>归一化 tool call ID]
     
     Type -->|text| TextCheck{isSameModel?}
-    TextCheck -->|同模型| KeepText[保留原样\n含 textSignature]
-    TextCheck -->|跨模型| StripSig[保留文本\n移除 signature]
+    TextCheck -->|同模型| KeepText[保留原样<br/>含 textSignature]
+    TextCheck -->|跨模型| StripSig[保留文本<br/>移除 signature]
     
     style Drop fill:#ffcdd2
     style Drop2 fill:#ffcdd2

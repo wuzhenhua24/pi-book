@@ -36,19 +36,19 @@ const batch = await executeToolCalls(
 flowchart LR
     subgraph Prepare["阶段 1: Prepare"]
         FindTool[查找工具定义]
-        PrepareArgs[prepareArguments\n参数预处理]
-        Validate[TypeBox\n参数验证]
-        Before["beforeToolCall\n钩子"]
+        PrepareArgs[prepareArguments<br/>参数预处理]
+        Validate[TypeBox<br/>参数验证]
+        Before["beforeToolCall<br/>钩子"]
     end
     
     subgraph Execute["阶段 2: Execute"]
-        Run["tool.execute()\n实际执行"]
-        Update["onUpdate\n部分结果回调"]
+        Run["tool.execute()<br/>实际执行"]
+        Update["onUpdate<br/>部分结果回调"]
     end
     
     subgraph Finalize["阶段 3: Finalize"]
-        After["afterToolCall\n钩子"]
-        EmitResult[emit\ntool_execution_end]
+        After["afterToolCall<br/>钩子"]
+        EmitResult[emit<br/>tool_execution_end]
     end
     
     FindTool --> PrepareArgs --> Validate --> Before
